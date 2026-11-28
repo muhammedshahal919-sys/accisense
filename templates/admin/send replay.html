@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>send replay</title>
+<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>
+<body>
+<form method="post" action="/myapp/send_reply_post/">
+    {% csrf_token %}
+    <label for="replay" > replay:</label><br>
+    <input type="text" id="replay" name="replay" ><br><br>
+    <input type="submit" value="send">
+    </form>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{#{% extends 'admin/admin home.html' %}#}
+{#{% block body %}#}
+{##}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.o">#}
+{#    <title>view users</title>#}
+{#<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>#}
+{#<body>#}
+{#<form method="post" action="">#}
+{#    <table border="1">#}
+{#    <tr>#}
+{#    <th>name</th>#}
+{#    <th>email</th>#}
+{#    <th>phone</th>#}
+{#    <th>addres</th>#}
+{#    </tr>#}
+{#    <tr>#}
+{#        <td></td> #}
+{#    <td></td>#}
+{#<td></td>#}
+{#<td></td>   </tr>#}
+{#    </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{##}
+{##}
+{#{% endblock %}#}
+
+{% extends 'admin/admin home.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Registered Users</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Slno</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>photo</th>
+                            <th>blood group</th>
+                            <th>dob</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for u in data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ u.name }}</td>
+                            <td>{{ u.email }}</td>
+                            <td>{{ u.phone }}</td>
+                            <td>{{ u.place }}</td>
+                            <td><img src="{{ u.photo.url }}" height="100" width="100"></td>
+                            <td>{{ u.blood_group}}</td>
+                            <td>{{ u.dob}}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-muted">No users available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

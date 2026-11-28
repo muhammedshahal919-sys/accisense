@@ -1,0 +1,169 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>View Users</title>#}
+{#    <style>#}
+{#        table {#}
+{#            width: 100%;#}
+{#            border-collapse: collapse;#}
+{#            margin-top: 20px;#}
+{#        }#}
+{#        th, td {#}
+{#            border: 1px solid #000;#}
+{#            padding: 8px;#}
+{#            text-align: left;#}
+{#        }#}
+{#        th {#}
+{#            background-color: #f2f2f2;#}
+{#        }#}
+{#        img {#}
+{#            width: 60px;#}
+{#            height: 60px;#}
+{#            object-fit: cover;#}
+{#            border-radius: 5px;#}
+{#        }#}
+{#    </style>#}
+{#<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>#}
+{#<body>#}
+{##}
+{#<h2>View Users</h2>#}
+{##}
+{#<table>#}
+{#     <tr>#}
+{#                            <th>Name</th>#}
+{#                            <th>Email</th>#}
+{#                            <th>Phone</th>#}
+{#                            <th>photo</th>#}
+{#                            <th>blood group</th>#}
+{#                            <th>dob</th>#}
+{#                            <th>status</th>#}
+{#                        </tr>#}
+{#    <tr>#}
+{#                          <td><td>#}
+{#                          <td><td>#}
+{#                          <td><td>#}
+{#                          <td><td>#}
+{#                          <td><td>#}
+{#                          <td><td>#}
+{#                          <td><a href="" class="">report<a> <td>#}
+{#    </tr>#}
+{##}
+{#</table>#}
+{#</body>#}
+{#</html>#}
+{##}
+{##}
+{##}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital – View Users</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f9fc;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            width: 95%;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        td {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            color: #333;
+        }
+
+        tr:hover {
+            background-color: #f1f9ff;
+        }
+
+        img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+        }
+
+        .report-btn {
+            text-decoration: none;
+            color: #fff;
+            background: #e74c3c;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .report-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>
+
+<body>
+
+<h2>Hospital – View Users</h2>
+
+<div class="table-container">
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Photo</th>
+            <th>Blood Group</th>
+            <th>DOB</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <!-- Example Row (Replace Dynamically) -->
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td><img src="https://via.placeholder.com/60" alt="user"></td>
+            <td></td>
+            <td></td>
+            <td></td>
+{#            <td><a href="/myapp/view_medical_report" class="report-btn">Report</a></td>#}
+        </tr>
+
+    </table>
+</div>
+
+</body>
+</html>

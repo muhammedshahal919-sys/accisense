@@ -1,0 +1,834 @@
+{#{% extends 'admin/admin home.html' %}#}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>verify hospital</title>#}
+{#<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>#}
+{#<body>#}
+{#<form method="post" action="">#}
+{#    <table border="1">#}
+{#    <tr>#}
+{#    <th>name</th>#}
+{#    <th>email</th>#}
+{#    <th>phone</th>#}
+{#    <th>addres</th>#}
+{#    <th>location</th>#}
+{#    <th>status</th>#}
+{#    </tr>#}
+{#    <tr>#}
+{#<td></td>#}
+{#<td></td>#}
+{#<td></td>#}
+{#<td></td>#}
+{#<td><a href="">track</a></td>#}
+{#<td><a href="">approve reject</a></td>##}
+{##}
+{##}
+{#    </tr>#}
+{#    </table>#}
+{#</form>#}
+{#    #}
+{#</body>#}
+{#</html>#}
+{##}
+{#{% endblock %}#}
+{##}
+{##}
+{#{% extends 'admin/admin home.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container mt-5">#}
+{##}
+{#    <h2 class="text-center mb-4">Verify traiffic police</h2>#}
+{##}
+{#    <div class="table-responsive">#}
+{#        <table class="table table-bordered table-hover align-middle text-center">#}
+{#            <thead class="table-dark">#}
+{#                <tr>#}
+{#                    <th>#</th>#}
+{#                    <th>Name</th>#}
+{#                    <th>Place</th>#}
+{#                    <th>Phone</th>#}
+{#                    <th>email</th>#}
+{#                    <th>Certificate</th>#}
+{#                    <th>Location</th>#}
+{#                    <th>Status</th>#}
+{#                </tr>#}
+{#            </thead>#}
+{##}
+{#            <tbody>#}
+{#                {% for i in data %}#}
+{#                <tr>#}
+{#                    <td>{{ forloop.counter }}</td>#}
+{#                    <td>{{ i.name }}</td>#}
+{#                    <td>{{ i.place }}</td>#}
+{#                    <td>{{ i.phone }}</td>#}
+{#                    <td>{{ i.email }}</td>#}
+{##}
+{#                    <td>#}
+{#                        <a href="{{ i.certificate.url }}"#}
+{#                           target="_blank"#}
+{#                           class="btn btn-outline-secondary btn-sm">#}
+{#                            View#}
+{#                        </a>#}
+{#                    </td>#}
+{##}
+{##}
+{#                    <td>#}
+{#                        <a href="https://www.google.com/maps?q={{ i.latitude }},{{ i.longitude }}"#}
+{#                           target="_blank"#}
+{#                           class="btn btn-outline-primary btn-sm">#}
+{#                            Map#}
+{#                        </a>#}
+{#                    </td>#}
+{##}
+{#                    <!-- STATUS -->#}
+{#                    <td>#}
+{#                        <span class="badge#}
+{#                            {% if i.status == 'pending' %}#}
+{#                                bg-warning text-dark#}
+{#                            {% elif i.status == 'accepted' %}#}
+{#                                bg-success#}
+{#                            {% else %}#}
+{#                                bg-danger#}
+{#                            {% endif %}#}
+{#                        ">#}
+{#                            {{ i.status|upper }}#}
+{#                        </span>#}
+{#                    </td>#}
+{##}
+{#                    <!-- ACTION BUTTONS -->#}
+{#                    <td>#}
+{##}
+{#                        {% if i.status == 'pending' %}#}
+{#                            <a href="/myapp/accept_traffic/{{ i.id }}"#}
+{#                               class="btn btn-success btn-sm mb-1">#}
+{#                                Accept#}
+{#                            </a>#}
+{#                            <a href="/myapp/rejet_traffic/{{ i.id }}"#}
+{#                               class="btn btn-danger btn-sm">#}
+{#                                Reject#}
+{#                            </a>#}
+{##}
+{#                        {% elif i.status == 'accepted' %}#}
+{#                            <a href="/myapp/rejet_traffic/{{ i.id }}"#}
+{#                               class="btn btn-danger btn-sm">#}
+{#                                Block#}
+{#                            </a>#}
+{##}
+{#                        {% elif i.status == 'rejected' %}#}
+{#                            <a href="/myapp/accept_traffic/{{ i.id }}"#}
+{#                               class="btn btn-success btn-sm">#}
+{#                                Re-Accept#}
+{#                            </a>#}
+{#                        {% endif %}#}
+{##}
+{#                    </td>#}
+{#                </tr>#}
+{#                {% empty %}#}
+{#                <tr>#}
+{#                    <td colspan="10" class="text-center text-danger fw-bold">#}
+{#                        No traffic police Data Found#}
+{#                    </td>#}
+{#                </tr>#}
+{#                {% endfor %}#}
+{#            </tbody>#}
+{#        </table>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{#{%#}
+
+
+{% extends 'admin/admin home.html' %}
+{% block body %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --navy:         #0D1B2A;
+    --police-blue:  #1A3A5C;
+    --badge-gold:   #F5C518;
+    --badge-glow:   rgba(245, 197, 24, 0.30);
+    --accent:       #2563EB;
+    --accent-light: #60A5FA;
+    --white:        #ffffff;
+    --off-white:    #F0F4FF;
+    --text-dark:    #0D1B2A;
+    --text-muted:   #5A6A85;
+    --radius:       16px;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .traffic-page {
+    min-height: 100vh;
+    padding: 52px 0 90px;
+    position: relative;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Dark police-themed gradient background */
+  .traffic-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #e8eef8 0%, #dde8f5 50%, #e4ecf9 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Subtle diagonal stripe texture overlay */
+  .traffic-page::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 18px,
+      rgba(37,99,235,0.025) 18px,
+      rgba(37,99,235,0.025) 19px
+    );
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .traffic-page > * { position: relative; z-index: 1; }
+
+  /* ── PAGE HEADER ── */
+  .traffic-header {
+    text-align: center;
+    margin-bottom: 44px;
+    animation: fadeDown 0.65s ease both;
+  }
+
+  .traffic-header .page-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(13,27,42,0.08);
+    border: 1px solid rgba(13,27,42,0.20);
+    border-radius: 100px;
+    padding: 6px 20px;
+    font-size: 0.70rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--police-blue);
+    margin-bottom: 16px;
+  }
+
+  .traffic-header .page-badge .badge-icon {
+    font-size: 0.9rem;
+    color: var(--badge-gold);
+    filter: drop-shadow(0 0 4px var(--badge-glow));
+    animation: badgePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px var(--badge-glow)); }
+    50%       { transform: scale(1.15); filter: drop-shadow(0 0 10px var(--badge-glow)); }
+  }
+
+  .traffic-header h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 8px;
+    letter-spacing: 1px;
+  }
+
+  .traffic-header h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .traffic-header p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .traffic-header .header-rule {
+    width: 64px; height: 3px;
+    background: linear-gradient(90deg, var(--badge-gold), var(--accent), transparent);
+    border-radius: 2px;
+    margin: 14px auto 0;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1.5px solid rgba(37,99,235,0.15);
+    border-radius: 50px;
+    padding: 10px 20px;
+    box-shadow: 0 2px 12px rgba(37,99,235,0.07);
+    min-width: 130px;
+  }
+
+  .stat-pill .pill-icon {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; flex-shrink: 0;
+  }
+
+  .pill-icon.total    { background: #EFF6FF; color: var(--accent); }
+  .pill-icon.pending  { background: #FFF8E1; color: #D97706; }
+  .pill-icon.accepted { background: #E8F5E9; color: #2E7D32; }
+  .pill-icon.rejected { background: #FFEBEE; color: #C62828; }
+
+  .stat-pill .pill-info strong {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--text-dark); display: block; line-height: 1;
+  }
+
+  .stat-pill .pill-info span {
+    font-size: 0.70rem; color: var(--text-muted); letter-spacing: 0.5px;
+  }
+
+  /* ── TABLE CARD WRAPPER ── */
+  .table-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(13,27,42,0.10), 0 2px 8px rgba(0,0,0,0.05);
+    position: relative;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     POLICE BORDER ANIMATION
+     A police figure SVG walks continuously along all
+     four edges of the table card.
+  ═══════════════════════════════════════════════════ */
+
+  /* The border track — all 4 sides */
+  .border-track {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    pointer-events: none;
+    z-index: 10;
+    overflow: visible;
+  }
+
+  /* Glowing border line */
+  .border-track svg.border-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    overflow: visible;
+  }
+
+  .border-track .track-rect {
+    fill: none;
+    stroke: url(#policeGrad);
+    stroke-width: 2.5;
+    rx: 16; ry: 16;
+  }
+
+  /* The police figure that travels around the border */
+  .police-runner {
+    position: absolute;
+    top: 0; left: 0;
+    width: 28px; height: 28px;
+    z-index: 20;
+    /* We use offset-path to travel along the border rectangle */
+    offset-path: path('M 16 0 L calc(100% - 16px) 0 Q 100% 0 100% 16px L 100% calc(100% - 16px) Q 100% 100% calc(100% - 16px) 100% L 16px 100% Q 0 100% 0 calc(100% - 16px) L 0 16px Q 0 0 16px 0 Z');
+    offset-distance: 0%;
+    animation: runBorder 10s linear infinite;
+    transform: translateX(-50%) translateY(-50%);
+    filter: drop-shadow(0 0 6px rgba(245,197,24,0.8));
+  }
+
+  @keyframes runBorder {
+    0%   { offset-distance: 0%; }
+    100% { offset-distance: 100%; }
+  }
+
+  /* Fallback for browsers without offset-path: use top/left animation */
+  @supports not (offset-path: path('')) {
+    .police-runner {
+      offset-path: none;
+      animation: runBorderFallback 10s linear infinite;
+      position: absolute;
+      transform: none;
+    }
+
+    @keyframes runBorderFallback {
+      0%   { top: -14px; left: 0%;    }
+      25%  { top: -14px; left: 97%;   }
+      50%  { top: 97%;   left: 97%;   }
+      75%  { top: 97%;   left: 0%;    }
+      100% { top: -14px; left: 0%;    }
+    }
+  }
+
+  /* Police SVG icon */
+  .police-runner svg {
+    width: 28px; height: 28px;
+  }
+
+  /* ── TABLE STYLES ── */
+  .traffic-table-wrap {
+    padding: 28px 24px 24px;
+  }
+
+  .traffic-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+  }
+
+  .traffic-table thead tr th {
+    background: var(--navy);
+    color: rgba(255,255,255,0.90);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    text-align: center;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .traffic-table thead tr th:first-child { border-radius: 10px 0 0 10px; }
+  .traffic-table thead tr th:last-child  { border-radius: 0 10px 10px 0; }
+
+  .traffic-table tbody tr {
+    transition: background 0.2s;
+  }
+
+  .traffic-table tbody tr:nth-child(even) { background: #f7f9ff; }
+  .traffic-table tbody tr:hover { background: #EFF6FF; }
+
+  .traffic-table tbody td {
+    padding: 13px 16px;
+    text-align: center;
+    color: var(--text-dark);
+    border-bottom: 1px solid rgba(37,99,235,0.07);
+    vertical-align: middle;
+  }
+
+  .traffic-table tbody tr:last-child td { border-bottom: none; }
+
+  /* Serial number */
+  .serial-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+
+  /* Officer name */
+  .officer-name {
+    font-weight: 600;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+{#  .officer-avatar {#}
+{#    width: 32px; height: 32px;#}
+{#    background: linear-gradient(135deg, var(--police-blue), var(--accent));#}
+{#    border-radius: 50%;#}
+{#    display: inline-flex; align-items: center; justify-content: center;#}
+{#    color: white; font-size: 0.75rem; font-weight: 700;#}
+{#    flex-shrink: 0;#}
+{#  }#}
+
+  /* Status badge */
+  .status-badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+
+  .status-badge.pending  { background: #FFF8E1; color: #D97706; border: 1px solid #FCD34D; }
+  .status-badge.accepted { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+  .status-badge.rejected { background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; }
+
+  /* Action buttons */
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
+    margin: 2px;
+    white-space: nowrap;
+  }
+
+  .btn-cert  { background: #f3f4f6; color: var(--text-muted); border-color: rgba(0,0,0,0.10); }
+  .btn-cert:hover  { background: #e5e7eb; color: var(--text-dark); }
+
+  .btn-map   { background: #EFF6FF; color: var(--accent); border-color: #BFDBFE; }
+  .btn-map:hover   { background: var(--accent); color: #fff; transform: translateY(-1px); }
+
+  .btn-accept { background: #2E7D32; color: #fff; border-color: #2E7D32; box-shadow: 0 2px 8px rgba(46,125,50,0.20); }
+  .btn-accept:hover { background: #1B5E20; color: #fff; transform: translateY(-1px); }
+
+  .btn-reject { background: #C62828; color: #fff; border-color: #C62828; box-shadow: 0 2px 8px rgba(198,40,40,0.20); }
+  .btn-reject:hover { background: #B71C1C; color: #fff; transform: translateY(-1px); }
+
+  /* Empty row */
+  .empty-row td {
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .empty-row .empty-icon {
+    font-size: 2.8rem;
+    color: rgba(37,99,235,0.18);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .traffic-table { font-size: 0.78rem; }
+    .traffic-table thead tr th,
+    .traffic-table tbody td { padding: 10px 10px; }
+  }
+</style>
+
+<div class="traffic-page">
+  <div class="container">
+
+    <!-- PAGE HEADER -->
+    <div class="traffic-header">
+      <div class="page-badge">
+        <span class="badge-icon">🚔</span> Admin Panel
+      </div>
+      <h2>Verify <em>Traffic Police</em></h2>
+      <p>Review and manage traffic police officer registrations</p>
+      <div class="header-rule"></div>
+    </div>
+
+    <!-- STATS PILLS -->
+{#    <div class="stats-row">#}
+{#      <div class="stat-pill">#}
+{#        <div class="pill-icon total"><i class="bi bi-shield-fill"></i></div>#}
+{#        <div class="pill-info">#}
+{#          <strong>{{ data|length }}</strong>#}
+{#          <span>Total</span>#}
+{#        </div>#}
+{#      </div>#}
+{#      <div class="stat-pill">#}
+{#        <div class="pill-icon pending"><i class="bi bi-clock-history"></i></div>#}
+{#        <div class="pill-info">#}
+{#          <strong>{{ data|length }}</strong>#}
+{#          <span>Pending</span>#}
+{#        </div>#}
+{#      </div>#}
+{#      <div class="stat-pill">#}
+{#        <div class="pill-icon accepted"><i class="bi bi-check-circle-fill"></i></div>#}
+{#        <div class="pill-info"><strong>–</strong><span>Accepted</span></div>#}
+{#      </div>#}
+{#      <div class="stat-pill">#}
+{#        <div class="pill-icon rejected"><i class="bi bi-x-circle-fill"></i></div>#}
+{#        <div class="pill-info"><strong>–</strong><span>Rejected</span></div>#}
+{#      </div>#}
+{#    </div>#}
+
+    <!-- TABLE CARD WITH POLICE BORDER ANIMATION -->
+    <div class="table-card" id="tableCard">
+
+      <!-- ── ANIMATED POLICE BORDER ── -->
+      <div class="border-track">
+
+        <!-- Glowing border SVG -->
+        <svg class="border-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="policeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#F5C518" stop-opacity="0.9"/>
+              <stop offset="30%"  stop-color="#2563EB" stop-opacity="0.6"/>
+              <stop offset="70%"  stop-color="#1A3A5C" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#F5C518" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <rect class="track-rect" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="15" ry="15"
+                style="width: calc(100% - 2px); height: calc(100% - 2px);"/>
+        </svg>
+
+        <!-- Police figure runner -->
+{#        <div class="police-runner" id="policeRunner">#}
+{#          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+            <!-- Hat -->
+            <ellipse cx="16" cy="6" rx="7" ry="2.5" fill="#1A3A5C"/>
+            <rect x="10" y="5" width="12" height="3" rx="1.5" fill="#0D1B2A"/>
+            <!-- Badge on hat -->
+            <ellipse cx="16" cy="5.5" rx="2" ry="1" fill="#F5C518"/>
+            <!-- Head -->
+            <circle cx="16" cy="10.5" r="4" fill="#FBBF24"/>
+            <!-- Body / uniform -->
+            <rect x="11" y="14" width="10" height="9" rx="3" fill="#1A3A5C"/>
+            <!-- Belt -->
+            <rect x="11" y="20" width="10" height="2" rx="1" fill="#F5C518"/>
+            <!-- Left arm (raised) -->
+            <rect x="5" y="14" width="3" height="7" rx="1.5" fill="#1A3A5C" transform="rotate(-30 5 14)"/>
+            <!-- Right arm -->
+            <rect x="24" y="14" width="3" height="7" rx="1.5" fill="#1A3A5C" transform="rotate(20 24 14)"/>
+            <!-- Left leg -->
+            <rect x="12" y="22" width="3" height="7" rx="1.5" fill="#0D1B2A" transform="rotate(10 12 22)"/>
+            <!-- Right leg -->
+            <rect x="17" y="22" width="3" height="7" rx="1.5" fill="#0D1B2A" transform="rotate(-10 17 22)"/>
+            <!-- Glow ring around figure -->
+            <circle cx="16" cy="16" r="14" fill="none" stroke="#F5C518" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>
+          </svg>
+        </div>
+
+      </div>
+      <!-- ── END POLICE BORDER ── -->
+
+      <!-- TABLE -->
+      <div class="traffic-table-wrap">
+        <div class="table-responsive">
+          <table class="traffic-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Officer Name</th>
+                <th>Place</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Certificate</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for i in data %}
+              <tr>
+                <td><span class="serial-num">{{ forloop.counter }}</span></td>
+
+                <td>
+                  <div class="officer-name">
+                    <span class="officer-avatar">{{ i.name|first|upper }}</span>
+                    {{ i.name }}
+                  </div>
+                </td>
+
+                <td>{{ i.place }}</td>
+                <td>{{ i.phone }}</td>
+                <td>{{ i.email }}</td>
+
+                <td>
+                  <a href="{{ i.certificate.url }}" target="_blank" class="action-btn btn-cert">
+                    <i class="bi bi-file-earmark-text"></i> View
+                  </a>
+                </td>
+
+                <td>
+                  <a href="https://www.google.com/maps?q={{ i.latitude }},{{ i.longitude }}" target="_blank" class="action-btn btn-map">
+                    <i class="bi bi-map-fill"></i> Map
+                  </a>
+                </td>
+
+                <td>
+                  <span class="status-badge {{ i.status }}">{{ i.status|upper }}</span>
+                </td>
+
+                <td>
+                  {% if i.status == 'pending' %}
+                    <a href="/myapp/accept_traffic/{{ i.id }}" class="action-btn btn-accept">
+                      <i class="bi bi-check-lg"></i> Accept
+                    </a>
+                    <a href="/myapp/rejet_traffic/{{ i.id }}" class="action-btn btn-reject">
+                      <i class="bi bi-x-lg"></i> Reject
+                    </a>
+                  {% elif i.status == 'accepted' %}
+                    <a href="/myapp/rejet_traffic/{{ i.id }}" class="action-btn btn-reject">
+                      <i class="bi bi-slash-circle"></i> Block
+                    </a>
+                  {% elif i.status == 'rejected' %}
+                    <a href="/myapp/accept_traffic/{{ i.id }}" class="action-btn btn-accept">
+                      <i class="bi bi-arrow-counterclockwise"></i> Re-Accept
+                    </a>
+                  {% endif %}
+                </td>
+              </tr>
+              {% empty %}
+              <tr class="empty-row">
+                <td colspan="9">
+                  <span class="empty-icon">🚔</span>
+                  No Traffic Police Records Found
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end table-card -->
+
+  </div>
+</div>
+
+<script>
+  // JavaScript police border runner — calculates the actual perimeter and animates
+  // the figure smoothly around all 4 rounded corners of the card
+  (function () {
+    var card    = document.getElementById('tableCard');
+    var runner  = document.getElementById('policeRunner');
+    if (!card || !runner) return;
+
+    var progress = 0;  // 0 to 1
+    var speed    = 0.0008; // adjust for faster/slower
+    var radius   = 16;
+
+    function getPos(t) {
+      var w = card.offsetWidth;
+      var h = card.offsetHeight;
+      var r = radius;
+
+      // Perimeter segments (approximate, ignoring curve precision for performance)
+      // top: left+r → right-r
+      // top-right corner arc
+      // right: top+r → bottom-r
+      // bottom-right corner arc
+      // bottom: right-r → left+r
+      // bottom-left corner arc
+      // left: bottom-r → top+r
+      // top-left corner arc
+
+      var topLen    = w - 2 * r;
+      var rightLen  = h - 2 * r;
+      var botLen    = w - 2 * r;
+      var leftLen   = h - 2 * r;
+      var arcLen    = (Math.PI / 2) * r;
+      var total     = topLen + arcLen + rightLen + arcLen + botLen + arcLen + leftLen + arcLen;
+
+      var dist = t * total;
+      var x, y, angle;
+
+      function seg(len, start) {
+        return dist >= start && dist < start + len;
+      }
+
+      var s0 = 0;
+      var s1 = s0 + topLen;
+      var s2 = s1 + arcLen;
+      var s3 = s2 + rightLen;
+      var s4 = s3 + arcLen;
+      var s5 = s4 + botLen;
+      var s6 = s5 + arcLen;
+      var s7 = s6 + leftLen;
+
+      if (dist < s1) {
+        // top edge →
+        x = r + (dist - s0);
+        y = 0;
+        angle = 0;
+      } else if (dist < s2) {
+        // top-right arc
+        var a = ((dist - s1) / arcLen) * (Math.PI / 2);
+        x = (w - r) + r * Math.sin(a);
+        y = r - r * Math.cos(a);
+        angle = (a * 180 / Math.PI);
+      } else if (dist < s3) {
+        // right edge ↓
+        x = w;
+        y = r + (dist - s2);
+        angle = 90;
+      } else if (dist < s4) {
+        // bottom-right arc
+        var a = ((dist - s3) / arcLen) * (Math.PI / 2);
+        x = (w - r) + r * Math.cos(a);
+        y = (h - r) + r * Math.sin(a);
+        angle = 90 + (a * 180 / Math.PI);
+      } else if (dist < s5) {
+        // bottom edge ←
+        x = (w - r) - (dist - s4);
+        y = h;
+        angle = 180;
+      } else if (dist < s6) {
+        // bottom-left arc
+        var a = ((dist - s5) / arcLen) * (Math.PI / 2);
+        x = r - r * Math.sin(a);
+        y = (h - r) + r * Math.cos(a);
+        angle = 180 + (a * 180 / Math.PI);
+      } else if (dist < s7) {
+        // left edge ↑
+        x = 0;
+        y = (h - r) - (dist - s6);
+        angle = 270;
+      } else {
+        // top-left arc
+        var a = ((dist - s7) / arcLen) * (Math.PI / 2);
+        x = r - r * Math.cos(a);
+        y = r - r * Math.sin(a);
+        angle = 270 + (a * 180 / Math.PI);
+      }
+
+      return { x: x, y: y, angle: angle };
+    }
+
+    var last = null;
+    function animate(ts) {
+      if (!last) last = ts;
+      var dt = ts - last;
+      last = ts;
+      progress = (progress + speed * dt) % 1;
+      var pos = getPos(progress);
+      runner.style.left = pos.x + 'px';
+      runner.style.top  = pos.y + 'px';
+      runner.style.transform = 'translate(-50%, -50%) rotate(' + pos.angle + 'deg)';
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  })();
+</script>
+
+{% endblock %}

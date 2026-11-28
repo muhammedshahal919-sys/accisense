@@ -1,0 +1,629 @@
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#    <title>Accident Reports</title>#}
+{#    <style>#}
+{#        .header-actions { display: flex; justify-content: space-between; align-items: center; }#}
+{#        .btn { padding: 8px 15px; border-radius: 4px; text-decoration: none; color: white; }#}
+{#        .btn-add { background-color: #28a745; }#}
+{#        .btn-del { background-color: #dc3545; font-size: 0.8em; }#}
+{#        .report-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 8px; position: relative; }#}
+{#        .report-meta { color: #666; font-size: 0.9em; }#}
+{#    </style>#}
+{#<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>#}
+{#<body>#}
+{##}
+{#    <div class="header-actions">#}
+{#        <h2>Reports for: {{ accident.ACCIDENT.USER_ID.name }}</h2>#}
+{#        <a href="/myapp/add_report/{{ accident_id }}" class="btn btn-add">+ Add New Report</a>#}
+{#    </div>#}
+{##}
+{#    <hr>#}
+{##}
+{#    {% for r in reports %}#}
+{#    <div class="report-card">#}
+{#        <strong>Findings:</strong> {{ r.findings }} <br>#}
+{#        <span class="report-meta">Date: {{ r.date }}</span> |#}
+{#        <a href="{{ r.report.url }}" target="_blank">View File</a>#}
+{##}
+{#        <div style="float: right;">#}
+{#            <a href="/myapp/delete_report/{{ r.id }}" class="btn btn-del" onclick="return confirm('Delete this report?')">Delete</a>#}
+{#        </div>#}
+{#    </div>#}
+{#    {% empty %}#}
+{#    <p>No medical reports uploaded for this accident yet.</p>#}
+{#    {% endfor %}#}
+{##}
+{#    <p><a href="/myapp/view_medical_report">← Back to Main List</a></p>#}
+{##}
+{#</body>#}
+{#</html>#}
+{##}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Accident Reports Detail</title>#}
+{#    <style>#}
+{#        /* Modern UI Base */#}
+{#        body {#}
+{#            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;#}
+{#            background-color: #f0f2f5;#}
+{#            color: #1c1e21;#}
+{#            margin: 0;#}
+{#            padding: 40px 20px;#}
+{#        }#}
+{##}
+{#        .container {#}
+{#            max-width: 800px;#}
+{#            margin: auto;#}
+{#            background: white;#}
+{#            padding: 30px;#}
+{#            border-radius: 12px;#}
+{#            box-shadow: 0 2px 15px rgba(0,0,0,0.08);#}
+{#        }#}
+{##}
+{#        /* Header Section */#}
+{#        .header-actions {#}
+{#            display: flex;#}
+{#            justify-content: space-between;#}
+{#            align-items: center;#}
+{#            margin-bottom: 25px;#}
+{#            padding-bottom: 15px;#}
+{#            border-bottom: 2px solid #f0f2f5;#}
+{#        }#}
+{##}
+{#        h2 {#}
+{#            margin: 0;#}
+{#            color: #2c3e50;#}
+{#            font-size: 22px;#}
+{#        }#}
+{##}
+{#        h2 span {#}
+{#            color: #007bff;#}
+{#            font-weight: 800;#}
+{#        }#}
+{##}
+{#        /* Button Styling */#}
+{#        .btn {#}
+{#            padding: 10px 18px;#}
+{#            border-radius: 6px;#}
+{#            text-decoration: none;#}
+{#            font-weight: 600;#}
+{#            font-size: 14px;#}
+{#            transition: all 0.2s ease;#}
+{#            display: inline-flex;#}
+{#            align-items: center;#}
+{#        }#}
+{##}
+{#        .btn-add {#}
+{#            background-color: #007bff;#}
+{#            color: white;#}
+{#            box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);#}
+{#        }#}
+{##}
+{#        .btn-add:hover {#}
+{#            background-color: #0056b3;#}
+{#            transform: translateY(-1px);#}
+{#        }#}
+{##}
+{#        .btn-del {#}
+{#            background-color: #fff1f0;#}
+{#            color: #ff4d4f;#}
+{#            border: 1px solid #ffa39e;#}
+{#            padding: 5px 12px;#}
+{#            font-size: 12px;#}
+{#        }#}
+{##}
+{#        .btn-del:hover {#}
+{#            background-color: #ff4d4f;#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        /* Report Cards */#}
+{#        .report-card {#}
+{#            background: #ffffff;#}
+{#            border: 1px solid #e1e4e8;#}
+{#            padding: 20px;#}
+{#            margin-bottom: 15px;#}
+{#            border-radius: 10px;#}
+{#            position: relative;#}
+{#            transition: border-color 0.3s;#}
+{#        }#}
+{##}
+{#        .report-card:hover {#}
+{#            border-color: #007bff;#}
+{#        }#}
+{##}
+{#        .findings-text {#}
+{#            display: block;#}
+{#            font-size: 16px;#}
+{#            line-height: 1.5;#}
+{#            margin-bottom: 12px;#}
+{#            color: #333;#}
+{#        }#}
+{##}
+{#        .report-meta {#}
+{#            color: #8b949e;#}
+{#            font-size: 13px;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            gap: 15px;#}
+{#        }#}
+{##}
+{#        .file-link {#}
+{#            color: #007bff;#}
+{#            text-decoration: none;#}
+{#            font-weight: 600;#}
+{#        }#}
+{##}
+{#        .file-link:hover {#}
+{#            text-decoration: underline;#}
+{#        }#}
+{##}
+{#        /* Empty State */#}
+{#        .empty-state {#}
+{#            text-align: center;#}
+{#            padding: 40px;#}
+{#            color: #65676b;#}
+{#            background: #f8f9fa;#}
+{#            border-radius: 8px;#}
+{#            border: 2px dashed #ddd;#}
+{#        }#}
+{##}
+{#        .back-link {#}
+{#            display: inline-block;#}
+{#            margin-top: 25px;#}
+{#            color: #65676b;#}
+{#            text-decoration: none;#}
+{#            font-size: 14px;#}
+{#        }#}
+{##}
+{#        .back-link:hover {#}
+{#            color: #000;#}
+{#        }#}
+{#    </style>#}
+{#<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>#}
+{#<body>#}
+{##}
+{#<div class="container">#}
+{#    <div class="header-actions">#}
+{#        <h2>Patient: <span>{{ accident.ACCIDENT.USER_ID.name }}</span></h2>#}
+{#        <a href="/myapp/add_report/{{ accident_id }}" class="btn btn-add">+ Add Report</a>#}
+{#    </div>#}
+{##}
+{#    {% for r in reports %}#}
+{#    <div class="report-card">#}
+{#        <div style="float: right;">#}
+{#            <a href="/myapp/delete_report/{{ r.id }}" class="btn btn-del" onclick="return confirm('Permanently delete this medical record?')">Delete</a>#}
+{#        </div>#}
+{##}
+{#        <strong style="color: #65676b; font-size: 12px; text-transform: uppercase;">Clinical Findings</strong>#}
+{#        <span class="findings-text">{{ r.findings }}</span>#}
+{##}
+{#        <div class="report-meta">#}
+{#            <span>📅 {{ r.date }}</span>#}
+{#            <span>|</span>#}
+{#            <a href="{{ r.report.url }}" target="_blank" class="file-link">📄 View Attachment</a>#}
+{#        </div>#}
+{#    </div>#}
+{#    {% empty %}#}
+{#    <div class="empty-state">#}
+{#        <p>No medical reports have been uploaded for this incident yet.</p>#}
+{#    </div>#}
+{#    {% endfor %}#}
+{##}
+{#    <a href="/myapp/view_medical_report" class="back-link">← Return to Patient List</a>#}
+{#</div>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accident Reports Detail — AcciSence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold:        #c9a84c;
+      --gold-lt:     #e8c97a;
+      --gold-dim:    rgba(201,168,76,0.18);
+      --gold-border: rgba(201,168,76,0.40);
+      --red:         #c0392b;
+      --red-glow:    rgba(192,57,43,0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: #000;
+      overflow-x: hidden;
+    }
+
+    /* ══ VIDEO (z-index: 0) ══ */
+    .video-wrap {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .video-wrap video {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%;
+      min-height: 100%;
+      width: auto; height: auto;
+      object-fit: cover;
+    }
+
+    /* ══ FULL DARK OVERLAY (z-index: 1) ══ */
+    .video-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    /* ══ CONTENT (z-index: 2) ══ */
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* ── HERO ── */
+    .hero-band {
+      position: relative;
+      padding: 64px 64px 50px;
+      border-bottom: 1.5px solid var(--gold-border);
+      animation: fadeDown 0.75s ease both;
+    }
+
+    .hero-band::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 110px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .hero-band::after {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 2px; height: 88px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem; letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--gold-lt); margin-bottom: 18px;
+      text-shadow: 0 0 12px rgba(0,0,0,1), 0 2px 8px rgba(0,0,0,1);
+    }
+
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--red); flex-shrink: 0;
+      animation: sonar 1.9s ease-out infinite;
+    }
+
+    @keyframes sonar {
+      0%   { box-shadow: 0 0 0 0 rgba(192,57,43,0.70); }
+      70%  { box-shadow: 0 0 0 12px rgba(192,57,43,0); }
+      100% { box-shadow: 0 0 0 0 rgba(192,57,43,0); }
+    }
+
+    .hero-row {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; flex-wrap: wrap; gap: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 300; line-height: 1.06;
+      color: #fff; letter-spacing: -0.01em; margin-bottom: 12px;
+      text-shadow:
+        0 2px 4px   rgba(0,0,0,1),
+        0 6px 20px  rgba(0,0,0,1),
+        0 0 60px    rgba(0,0,0,0.8);
+    }
+    .hero-title em { font-style: italic; color: var(--gold-lt); }
+
+    .hero-meta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+    .meta-pill {
+      font-family: 'DM Mono', monospace; font-size: 0.73rem;
+      color: rgba(255,255,255,0.92); letter-spacing: 0.06em;
+      text-shadow: 0 1px 8px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,1);
+    }
+
+    .meta-sep { width: 1px; height: 13px; background: var(--gold-border); }
+
+    /* Add Report Button */
+    .btn-add-report {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-lt); text-decoration: none;
+      padding: 11px 22px; border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      transition: all 0.25s ease;
+      position: relative; overflow: hidden; white-space: nowrap;
+    }
+    .btn-add-report::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.30), transparent);
+      transform: translateX(-101%);
+      transition: transform 0.32s cubic-bezier(.22,1,.36,1);
+    }
+    .btn-add-report:hover::before { transform: translateX(0); }
+    .btn-add-report:hover {
+      border-color: var(--gold-lt); color: #fff;
+      box-shadow: 0 0 24px rgba(201,168,76,0.30);
+      transform: translateY(-1px);
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      padding: 36px 64px;
+      animation: fadeUp 0.70s ease 0.18s both;
+    }
+
+    /* ── REPORT CARDS ── */
+    .cards-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .report-card {
+      position: relative;
+      background: rgba(0,0,0,0.52);
+      backdrop-filter: blur(22px) saturate(120%);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      border: 1px solid var(--gold-border);
+      border-radius: 6px; overflow: hidden;
+      padding: 28px 32px;
+      box-shadow:
+        0 4px 20px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: rowReveal 0.5s ease both;
+    }
+
+    .report-card:nth-child(1){animation-delay:0.05s}
+    .report-card:nth-child(2){animation-delay:0.10s}
+    .report-card:nth-child(3){animation-delay:0.15s}
+    .report-card:nth-child(4){animation-delay:0.20s}
+    .report-card:nth-child(5){animation-delay:0.25s}
+
+    /* Gold shimmer top border */
+    .report-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0%, var(--gold) 20%,
+        var(--gold-lt) 50%, var(--gold) 80%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .report-card:hover::before { opacity: 1; }
+    .report-card:hover {
+      border-color: rgba(201,168,76,0.65);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.10);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .findings-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-lt); margin-bottom: 8px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+    }
+
+    .findings-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 400;
+      color: #fff; line-height: 1.6;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.80);
+    }
+
+    .card-meta {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .meta-date {
+      display: flex; align-items: center; gap: 7px;
+      font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      color: rgba(255,255,255,0.65); letter-spacing: 0.06em;
+    }
+
+    .meta-date::before { content: '◷'; color: var(--gold-lt); font-size: 0.80rem; }
+
+    .btn-view-file {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,0,0,0.40);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-lt); text-decoration: none;
+      padding: 7px 16px; border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.64rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: all 0.22s ease;
+    }
+    .btn-view-file:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold-lt); color: #fff;
+      box-shadow: 0 0 16px rgba(201,168,76,0.20);
+    }
+
+    /* Delete Button */
+    .btn-delete {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(192,57,43,0.15);
+      border: 1px solid rgba(192,57,43,0.40);
+      color: #fca5a5; text-decoration: none;
+      padding: 8px 16px; border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: all 0.22s ease;
+      flex-shrink: 0;
+    }
+    .btn-delete:hover {
+      background: rgba(192,57,43,0.40);
+      border-color: rgba(192,57,43,0.80); color: #fff;
+      box-shadow: 0 0 16px rgba(192,57,43,0.25);
+    }
+
+    /* Empty State */
+    .empty-card {
+      background: rgba(0,0,0,0.40);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px dashed rgba(201,168,76,0.25);
+      border-radius: 6px;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .empty-icon  { font-family:'Cormorant Garamond',serif; font-size:4rem; color:rgba(201,168,76,0.20); display:block; margin-bottom:14px; }
+    .empty-title { font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:300; color:rgba(255,255,255,0.45); margin-bottom:6px; }
+    .empty-sub   { font-family:'DM Mono',monospace; font-size:0.68rem; color:rgba(255,255,255,0.25); letter-spacing:0.12em; }
+
+    /* Back Link */
+    .back-wrap {
+      padding: 0 64px 0;
+      animation: fadeUp 0.65s ease 0.25s both;
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'DM Mono', monospace; font-size: 0.68rem;
+      color: rgba(255,255,255,0.40); text-decoration: none;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.20s ease;
+    }
+    .back-link:hover { color: var(--gold-lt); }
+    .back-link::before { content: '←'; font-size: 0.85rem; }
+
+    /* Animations */
+    @keyframes fadeDown  { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp    { from{opacity:0;transform:translateY(18px)}  to{opacity:1;transform:translateY(0)} }
+    @keyframes rowReveal { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+
+    @keyframes shimmer { 0%,100%{opacity:0.6} 50%{opacity:1} }
+
+    @media (max-width: 900px) {
+      .hero-band, .main-content, .back-wrap { padding-left: 18px; padding-right: 18px; }
+      .hero-title { font-size: 2rem; }
+      .card-top { flex-direction: column; }
+      .btn-delete { align-self: flex-start; }
+    }
+  </style>
+<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>
+<body>
+
+  <div class="header-actions">
+        <h2>Reports for: {{ accident.ACCIDENT.USER_ID.name }}</h2>
+        <a href="/myapp/add_report/{{ accident_id }}" class="btn btn-add">+ Add New Report</a>
+    </div>
+
+  <!-- ══ VIDEO (z-index: 0) ══ -->
+  <div class="video-wrap">
+    <div class="portfolio-background" aria-hidden="true"></div>
+  </div>
+
+  <!-- ══ DARK OVERLAY (z-index: 1) ══ -->
+  <div class="video-overlay"></div>
+
+  <!-- ══ PAGE CONTENT (z-index: 2) ══ -->
+  <div class="page-wrap">
+
+    <!-- HERO -->
+    <div class="hero-band">
+      <div class="eyebrow">
+        <span class="pulse-dot"></span>
+        AcciSence Medical System
+      </div>
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">Patient <em>Reports</em></h1>
+          <div class="hero-meta">
+            <span class="meta-pill">&#x1F9D1;&zwj;&#x2695;&#xFE0F;&nbsp; {{ accident.ACCIDENT.USER_ID.name }}</span>
+            <div class="meta-sep"></div>
+            <span class="meta-pill">&#x1F4CB;&nbsp; Clinical Records</span>
+          </div>
+        </div>
+        <a href="/myapp/add_report/{{ accident_id }}" class="btn-add-report">
+          &#x2B; Add Report
+        </a>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="main-content">
+      <div class="cards-wrap">
+
+        {% for r in reports %}
+        <div class="report-card">
+          <div class="card-top">
+            <div style="flex:1;">
+              <div class="findings-label">Clinical Findings</div>
+              <div class="findings-text">{{ r.findings }}</div>
+            </div>
+            <a href="/myapp/delete_report/{{ r.id }}" class="btn-delete"
+               onclick="return confirm('Permanently delete this medical record?')">
+              &#x2715; Delete
+            </a>
+          </div>
+
+          <div class="card-meta">
+            <span class="meta-date">{{ r.date }}</span>
+            <a href="{{ r.report.url }}" target="_blank" class="btn-view-file">
+              &#x1F4CE; View Attachment
+            </a>
+          </div>
+        </div>
+        {% empty %}
+        <div class="empty-card">
+          <span class="empty-icon">&#x2205;</span>
+          <p class="empty-title">No Reports Found</p>
+          <p class="empty-sub">No medical reports uploaded for this incident yet</p>
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+
+    <!-- BACK -->
+    <div class="back-wrap">
+      <a href="/myapp/view_medical_report" class="back-link">Return to Patient List</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

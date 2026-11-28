@@ -1,0 +1,75 @@
+{%  extends 'Admin/admin home index.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="/myapp/app_review_POST/" enctype="multipart/form-data">
+{% csrf_token %}
+<h2 style="text-align: center">
+      App Review and Rating
+    </h2>
+<br><br>
+<table class="pull-left">
+  <tr>
+    <th>From date</th>
+    <td>
+      <input type="date" name="textfield" id="textfield" class="form-control" required/></td>
+    <th>To date</th>
+    <td>
+      <input type="date" name="textfield2" id="textfield2" class="form-control" required/></td>
+    <td><input type="submit" name="button" id="button" value="Search" class="btn btn-dark"/></td>
+  </tr>
+</table>
+<br><br>
+<table  class="table table-bordered">
+  <tr>
+    <th>Sl.no</th>
+    <th>Date</th>
+    <th>Name</th>
+    <th>From</th>
+    <th>Review</th>
+    <th>Rating</th>
+  </tr>
+     {% for i in data %}
+  <tr>
+    <td>&nbsp;{{ forloop.counter }}</td>
+    <td>{{ i.Date }}</td>
+    <td>&nbsp;{{ i.LOGIN.Name }}</td>
+  <td>{{ i.Name }}</td>
+    <td>&nbsp;{{ i.Review }}</td>
+    <td>{% if i.Rating == "0.5" %}<img src="/static/star/halfstar.png"width="15"height="15">
+        {% elif i.Rating == "1.0" %}<img src="/static/star/fullstar.png"width="15"height="15">
+        {% elif i.Rating == "1.5" %}
+        <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/halfstar.png"width="15"height="15">
+        {% elif i.Rating == "2.0" %}<img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+        {% elif i.Rating == "2.5" %}<img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/halfstar.png"width="15"height="15">
+        {% elif i.Rating == "3.0" %}<img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+        {% elif i.Rating == "3.5" %}<img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/halfstar.png"width="15"height="15">
+        {% elif i.Rating == "4.0" %}<img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+        {% elif i.Rating == "4.5" %}<img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/halfstar.png"width="15"height="15">
+        {% elif i.Rating == "5.0" %}<img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+                                    <img src="/static/star/fullstar.png"width="15"height="15">
+         {% endif %}</td>
+  </tr>
+    {% endfor %}
+</table>
+</body>
+{% endblock %}

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Hospital - Accident Detection</title>
+
+  <link href="/static/home/assets/img/favicon.png" rel="icon">
+  <link href="/static/home/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Elegant font pairing: Cormorant (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="/static/home/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/home/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/home/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/home/assets/css/main.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8cc80;
+      --white:   #f5f0e8;
+      --dim:     rgba(245, 240, 232, 0.65);
+      --dark:    rgba(8, 12, 20, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ── FULL SCREEN BACKGROUND IMAGE ── */
+    body {
+      background: url('/static/home/assets/img/10593827.png') center center / cover no-repeat fixed;
+    }
+
+    /* Gradient overlay — darker on left for text readability, lighter on right */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(5, 10, 20, 0.82) 0%,
+        rgba(5, 10, 20, 0.65) 50%,
+        rgba(5, 10, 20, 0.30) 100%
+      );
+      z-index: 0;
+    }
+
+    #header, .main, footer, .scroll-top {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ── HEADER ── */
+    #header {
+      background: rgba(5, 10, 20, 0.55) !important;
+      border-top: none !important;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.25) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    #header .navmenu ul li a {
+      color: rgba(245, 240, 232, 0.80) !important;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem !important;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    #header .navmenu ul li a.active,
+    #header .navmenu ul li a:hover {
+      color: var(--gold) !important;
+    }
+
+    .header-social-links a {
+      color: rgba(245,240,232,0.6) !important;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+
+    .header-social-links a:hover {
+      color: var(--gold) !important;
+    }
+
+    /* ── HERO FULL SCREEN ── */
+    .hero-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 110px 0 80px;
+    }
+
+    .hero-inner {
+      max-width: 520px;
+      padding: 0 60px;
+      text-align: left;
+    }
+
+    /* Small label above title */
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-inner h1 {
+      font-family: 'Cormorant Garamond', serif !important;
+      font-size: 3rem !important;
+      font-weight: 600 !important;
+      color: var(--white) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Thin rule under title */
+    .hero-rule {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 14px 0 18px;
+    }
+
+    /* H2 typed */
+    .hero-inner h2 {
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: 0.95rem !important;
+      font-weight: 400 !important;
+      color: rgba(245, 240, 232, 0.75) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-inner h2 .typed,
+    .hero-inner h2 .typed-cursor {
+      color: var(--gold-lt) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    /* Paragraph */
+    .hero-inner p.hero-desc {
+      font-size: 0.88rem !important;
+      color: rgba(245, 240, 232, 0.60) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      line-height: 1.85;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    /* ── QUOTE BLOCK ── */
+    .quote-block {
+      border-left: 2px solid var(--gold);
+      padding: 12px 0 12px 18px;
+      margin-bottom: 32px;
+      min-height: 64px;
+    }
+
+    .quote-item {
+      display: none;
+    }
+
+    .quote-item.active {
+      display: block;
+      animation: fadeQ 0.7s ease;
+    }
+
+    @keyframes fadeQ {
+      from { opacity: 0; transform: translateX(-8px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .quote-item blockquote {
+      font-family: 'Cormorant Garamond', serif !important;
+      font-size: 1.05rem !important;
+      font-style: italic;
+      color: rgba(245, 240, 232, 0.90) !important;
+      line-height: 1.6;
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+
+    .quote-item .q-author {
+      display: block;
+      margin-top: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ── SOCIAL LINKS ── */
+    .hero-inner .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .hero-inner .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.35);
+      color: rgba(245, 240, 232, 0.65) !important;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .hero-inner .social-links a:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0a0c14 !important;
+      transform: translateY(-2px);
+    }
+
+    /* ── BOTTOM GLOW — softens the dark experience when content loads ── */
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 320px;
+      background: radial-gradient(
+        ellipse 80% 100% at 50% 100%,
+        rgba(201, 168, 76, 0.18) 0%,
+        rgba(30, 60, 120, 0.12) 50%,
+        transparent 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Glow line at the very bottom edge */
+    .bottom-glow-line {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(201, 168, 76, 0.5) 30%,
+        rgba(201, 168, 76, 0.8) 50%,
+        rgba(201, 168, 76, 0.5) 70%,
+        transparent 100%
+      );
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* Block body content area — light background so it's readable */
+    .block-content-area {
+      position: relative;
+      z-index: 10;
+      background: rgba(245, 240, 232, 0.04);
+      backdrop-filter: blur(2px);
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    /* ── ACCISENCE LOGO in header ── */
+    .site-logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .site-logo .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      background: linear-gradient(
+        90deg,
+        #a07820 0%,
+        #c9a84c 25%,
+        #f5e199 50%,
+        #c9a84c 75%,
+        #a07820 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glaze 3s linear infinite;
+    }
+
+    .site-logo .logo-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-left: 2px;
+      box-shadow: 0 0 6px var(--gold), 0 0 12px rgba(201,168,76,0.5);
+      animation: pulse-dot 2s ease-in-out infinite;
+      vertical-align: middle;
+      position: relative;
+      top: -4px;
+    }
+
+    @keyframes glaze {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ── H1 gold glaze ── */
+    .hero-inner h1 .highlight {
+      font-style: italic;
+      opacity: 1 !important;
+      visibility: visible !important;
+      background: linear-gradient(
+        90deg,
+        #a07820 0%,
+        #c9a84c 25%,
+        #f5e199 50%,
+        #c9a84c 75%,
+        #a07820 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glaze 3s linear infinite;
+    }
+
+    /* ── BOTTOM GLOW ── */
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 320px;
+      background: radial-gradient(
+        ellipse 80% 100% at 50% 100%,
+        rgba(201, 168, 76, 0.18) 0%,
+        rgba(30, 60, 120, 0.12) 50%,
+        transparent 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bottom-glow-line {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(201, 168, 76, 0.5) 30%,
+        rgba(201, 168, 76, 0.8) 50%,
+        rgba(201, 168, 76, 0.5) 70%,
+        transparent 100%
+      );
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .block-content-area {
+      position: relative;
+      z-index: 10;
+      background: rgba(245, 240, 232, 0.04);
+      backdrop-filter: blur(2px);
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    /* ── FOOTER ── */
+    #footer {
+      background: rgba(5, 10, 20, 0.75) !important;
+      border-top: 1px solid rgba(201, 168, 76, 0.2);
+    }
+
+    #footer p,
+    #footer .credits,
+    #footer .credits a {
+      color: rgba(245, 240, 232, 0.45) !important;
+      font-size: 0.78rem;
+    }
+
+    #footer .social-links a {
+      color: rgba(245, 240, 232, 0.5) !important;
+      font-size: 0.85rem;
+      margin: 0 6px;
+    }
+
+    #footer .social-links a:hover {
+      color: var(--gold) !important;
+    }
+
+    /* ── SCROLL TOP ── */
+    .scroll-top {
+      background: var(--gold) !important;
+      color: #0a0c14 !important;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .hero-inner {
+        padding: 0 28px;
+        max-width: 100%;
+      }
+      .hero-inner h1 {
+        font-size: 2.2rem !important;
+      }
+    }
+
+  </style>
+<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>
+
+<body class="index-page">
+
+  <!-- HEADER -->
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <!-- AcciSence Logo -->
+      <a href="/myapp/hospital_home" class="site-logo">
+        <span class="logo-text">AcciSence</span><span class="logo-dot"></span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/myapp/hospital_home" class="active">Home</a></li>
+          <li><a href="/myapp/viewnotification">Notification</a></li>
+          <li><a href="/myapp/viewreply">Complaint</a></li>
+          <li><a href="/myapp/view_medical_report">Medical Report</a></li>
+          <li><a href="/myapp/change_password_hospital">Change Password</a></li>
+          <li><a href="/myapp/login_get">Logout</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="#"><i class="bi bi-twitter-x"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="hero-screen">
+      <div class="hero-inner">
+
+        <!-- Label -->
+        <div class="hero-label" data-aos="fade-right" data-aos-delay="100">
+          System Active
+        </div>
+
+        <!-- Title -->
+        <h1 data-aos="fade-up" data-aos-delay="150">
+          <span class="highlight">AcciSence</span>
+        </h1>
+
+        <div class="hero-rule" data-aos="fade-right" data-aos-delay="200"></div>
+
+        <!-- Typed -->
+        <h2 data-aos="fade-up" data-aos-delay="250">
+          Help&nbsp;
+          <span class="typed"
+            data-typed-items="automatically detect road accidents,send instant alerts,provide quick medical assistance,enable GPS tracking">
+          </span>
+        </h2>
+
+        <!-- Description -->
+        <p class="hero-desc" data-aos="fade-up" data-aos-delay="300">
+          Early detection saves lives. Seconds matter — detect fast, respond faster.
+          Smart systems create safer roads when lives depend on it.
+        </p>
+
+        <!-- Quote block -->
+        <div class="quote-block" data-aos="fade-up" data-aos-delay="350">
+          <div class="quote-item active">
+            <blockquote>Seconds matter — detect fast, respond faster.</blockquote>
+            <span class="q-author">— Road Safety First</span>
+          </div>
+          <div class="quote-item">
+            <blockquote>Technology that speaks when lives are silent.</blockquote>
+            <span class="q-author">— Smart Detection</span>
+          </div>
+          <div class="quote-item">
+            <blockquote>When sensors react, help arrives.</blockquote>
+            <span class="q-author">— Emergency Response</span>
+          </div>
+          <div class="quote-item">
+            <blockquote>Awareness + detection = prevention.</blockquote>
+            <span class="q-author">— Accident Intelligence</span>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="social-links" data-aos="fade-up" data-aos-delay="400">
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-github"></i></a>
+          <a href="#"><i class="bi bi-dribbble"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom glow line -->
+  <div class="bottom-glow-line"></div>
+
+  <!-- Block content: light backdrop so tables/forms are readable -->
+  <div class="block-content-area">
+    {% block body %}
+    {% endblock %}
+  </div>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright text-center py-2">
+        <p class="mb-1">&copy; <span>Copyright</span> <strong class="px-1">FolioOne</strong> <span>All Rights Reserved</span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center pb-2">
+        <a href=""><i class="bi bi-twitter-x"></i></a>
+        <a href=""><i class="bi bi-facebook"></i></a>
+        <a href=""><i class="bi bi-instagram"></i></a>
+        <a href=""><i class="bi bi-linkedin"></i></a>
+      </div>
+      <div class="credits text-center pb-3">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <div id="preloader"></div>
+
+  <!-- Vendor JS -->
+  <script src="/static/home/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/home/assets/vendor/php-email-form/validate.js"></script>
+  <script src="/static/home/assets/vendor/aos/aos.js"></script>
+  <script src="/static/home/assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="/static/home/assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="/static/home/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/static/home/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="/static/home/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/home/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="/static/home/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/static/home/assets/js/main.js"></script>
+
+  <script>
+    (function () {
+      var items = document.querySelectorAll('.quote-item');
+      var current = 0;
+      if (items.length > 1) {
+        setInterval(function () {
+          items[current].classList.remove('active');
+          current = (current + 1) % items.length;
+          items[current].classList.add('active');
+        }, 4000);
+      }
+    })();
+  </script>
+
+</body>
+</html>

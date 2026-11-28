@@ -1,0 +1,202 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Registration</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+    <!-- Leaflet GeoSearch CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@3.8.0/dist/geosearch.css" />
+
+    <style>
+        #map { height: 400px; margin-bottom: 20px; }
+    </style>
+<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h4 class="text-center mb-4">Hospital Registration</h4>
+
+        <form action="/myapp/hospitalregistration_post" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Hospital Name</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input type="number" class="form-control" name="contact" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Place</label>
+                    <input type="text" class="form-control" id="place" name="place" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">District</label>
+                    <input type="text" class="form-control" id="district" name="district" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Certificate</label>
+                    <input type="file" class="form-control" name="certificate" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Photo</label>
+                    <input type="file" class="form-control" name="photo" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" name="username" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Pincode</label>
+                    <input type="text" class="form-control" id="pincode" name="pincode" readonly>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Post</label>
+                    <input type="text" class="form-control" id="post" name="post" required>
+                </div>
+                 </div>
+                <div class="col-md-6">
+                    <label class="form-label">password</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Location</label>
+                <div id="map"></div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Latitude</label>
+                    <input type="text" class="form-control" id="latitude" name="latitude" readonly required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Longitude</label>
+                    <input type="text" class="form-control" id="longitude" name="longitude" readonly required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+    </div>
+</div>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- LEAFLET JS -->
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+<!-- LEAFLET GEOSEARCH JS -->
+<script src="https://unpkg.com/leaflet-geosearch@3.8.0/dist/geosearch.umd.js"></script>
+
+<script>
+
+// Initialize map centered on Kerala
+var map = L.map('map').setView([10.8505, 76.2711], 8);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// GeoSearch Provider
+const provider = new GeoSearch.OpenStreetMapProvider({
+    params: {
+        'accept-language': 'en',
+        countrycodes: 'in'
+    }
+});
+
+const searchControl = new GeoSearch.GeoSearchControl({
+    provider: provider,
+    style: 'bar',
+    showMarker: true,
+    autoClose: true,
+    searchLabel: 'Search location in Kerala',
+    position: 'topright'
+});
+
+map.addControl(searchControl);
+
+// Marker
+var marker = null;
+
+// Reverse geocoding without forbidden User-Agent
+function fetchAddressDetails(lat, lng) {
+
+    const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&email=yourmail@gmail.com`;
+
+    fetch(url)
+        .then(res => res.json())
+        .then(data => {
+            if (!data.address) return;
+
+            const a = data.address;
+
+            document.getElementById('place').value = a.village || a.town || a.city || "";
+            document.getElementById('pincode').value = a.postcode || "";
+            document.getElementById('post').value = a.suburb || a.village || "";
+            document.getElementById('district').value = a.state_district || a.county || "";
+        })
+        .catch(err => {
+            console.error("Reverse geocode error:", err);
+            alert("Could not fetch address details.");
+        });
+}
+
+function updateCoordinates(lat, lng) {
+
+    document.getElementById('latitude').value = lat.toFixed(6);
+    document.getElementById('longitude').value = lng.toFixed(6);
+
+    if (marker) map.removeLayer(marker);
+
+    marker = L.marker([lat, lng]).addTo(map);
+    map.setView([lat, lng], 13);
+
+    fetchAddressDetails(lat, lng);
+}
+
+// Map click
+map.on('click', function(e) {
+    updateCoordinates(e.latlng.lat, e.latlng.lng);
+});
+
+// Search result selection
+map.on('geosearch/showlocation', function(e) {
+    updateCoordinates(e.location.y, e.location.x);
+});
+
+</script>
+</body>
+</html>

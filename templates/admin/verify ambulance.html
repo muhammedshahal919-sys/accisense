@@ -1,0 +1,673 @@
+{#{% extends 'admin/admin home.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container mt-5">#}
+{#    <h2 class="text-center mb-4 fw-bold text-primary">Verify Ambulance</h2>#}
+{##}
+{#    <div class="table-responsive">#}
+{#        <table class="table table-bordered table-hover align-middle text-center">#}
+{#            <thead class="table-dark">#}
+{#                <tr>#}
+{#                    <th>#</th>#}
+{#                    <th>Ambulance Name</th>#}
+{#                    <th>Phone</th>#}
+{#                    <th>Driver Name</th>#}
+{#                    <th>Driver Photo</th>#}
+{#                    <th>Certificate</th>#}
+{#                    <th>Type</th>#}
+{#                    <th>Location</th>#}
+{#                    <th>Status</th>#}
+{#                    <th>Action</th>#}
+{#                </tr>#}
+{#            </thead>#}
+{##}
+{#            <tbody>#}
+{#                {% for i in data %}#}
+{#                <tr>#}
+{#                    <td>{{ forloop.counter }}</td>#}
+{#                    <td>{{ i.ambulance_name }}</td>#}
+{#                    <td>{{ i.phone }}</td>#}
+{#                    <td>{{ i.driver_name }}</td>#}
+{##}
+{#                    <td>#}
+{#                        <img src="{{ i.driver_photo.url }}"#}
+{#                             width="70" height="70"#}
+{#                             class="rounded border">#}
+{#                    </td>#}
+{##}
+{#                    <td>#}
+{#                        <a href="{{ i.certificate.url }}"#}
+{#                           target="_blank"#}
+{#                           class="btn btn-outline-secondary btn-sm">#}
+{#                            View#}
+{#                        </a>#}
+{#                    </td>#}
+{##}
+{#                    <td>{{ i.type }}</td>#}
+{##}
+{#                    <td>#}
+{#                        <a href="https://www.google.com/maps?q={{ i.latitude }},{{ i.longitude }}"#}
+{#                           target="_blank"#}
+{#                           class="btn btn-outline-primary btn-sm">#}
+{#                            Map#}
+{#                        </a>#}
+{#                    </td>#}
+{##}
+{#                    <!-- STATUS -->#}
+{#                    <td>#}
+{#                        <span class="badge#}
+{#                            {% if i.status == 'pending' %}#}
+{#                                bg-warning text-dark#}
+{#                            {% elif i.status == 'accepted' %}#}
+{#                                bg-success#}
+{#                            {% else %}#}
+{#                                bg-danger#}
+{#                            {% endif %}#}
+{#                        ">#}
+{#                            {{ i.status|upper }}#}
+{#                        </span>#}
+{#                    </td>#}
+{##}
+{#                    <!-- ACTION BUTTONS -->#}
+{#                    <td>#}
+{##}
+{#                        {% if i.status == 'pending' %}#}
+{#                            <a href="/myapp/accept_ambulance/{{ i.id }}"#}
+{#                               class="btn btn-success btn-sm mb-1">#}
+{#                                Accept#}
+{#                            </a>#}
+{#                            <a href="/myapp/rejet_ambulance/{{ i.id }}"#}
+{#                               class="btn btn-danger btn-sm">#}
+{#                                Reject#}
+{#                            </a>#}
+{##}
+{#                        {% elif i.status == 'accepted' %}#}
+{#                            <a href="/myapp/rejet_ambulance/{{ i.id }}"#}
+{#                               class="btn btn-danger btn-sm">#}
+{#                                Block#}
+{#                            </a>#}
+{##}
+{#                        {% elif i.status == 'rejected' %}#}
+{#                            <a href="/myapp/accept_ambulance/{{ i.id }}"#}
+{#                               class="btn btn-success btn-sm">#}
+{#                                Re-Accept#}
+{#                            </a>#}
+{#                        {% endif %}#}
+{##}
+{#                    </td>#}
+{#                </tr>#}
+{#                {% empty %}#}
+{#                <tr>#}
+{#                    <td colspan="10" class="text-center text-danger fw-bold">#}
+{#                        No Ambulance Data Found#}
+{#                    </td>#}
+{#                </tr>#}
+{#                {% endfor %}#}
+{#            </tbody>#}
+{#        </table>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+
+
+
+{% extends 'admin/admin home.html' %}
+{% block body %}
+
+<style>
+  /* ── IMPORT FONTS ── */
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --red:         #E53935;
+    --red-dark:    #B71C1C;
+    --red-glow:    rgba(229, 57, 53, 0.18);
+    --red-border:  rgba(229, 57, 53, 0.70);
+    --white:       #ffffff;
+    --off-white:   #f9f9f9;
+    --text-dark:   #1a1a2e;
+    --text-muted:  #6b7280;
+    --card-shadow: 0 8px 32px rgba(229, 57, 53, 0.10), 0 2px 8px rgba(0,0,0,0.06);
+    --radius:      16px;
+  }
+
+  /* ── PAGE WRAPPER — full bleed image behind content ── */
+  .amb-page {
+    min-height: 100vh;
+    padding: 48px 0 80px;
+    position: relative;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Ambulance image as fixed background (only within this block) */
+  .amb-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,245,245,0.88) 100%),
+      url('/static/home/assets/img/20260220_2029_image.png') center center / cover no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .amb-page > * { position: relative; z-index: 1; }
+
+  /* ── PAGE HEADER ── */
+  .amb-header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .amb-header .page-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-glow);
+    border: 1px solid var(--red-border);
+    border-radius: 100px;
+    padding: 5px 16px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+
+  .amb-header .page-badge span {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: blink 1.4s step-start infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .amb-header h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+    margin: 0 0 8px;
+  }
+
+  .amb-header h2 em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .amb-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .amb-header .header-rule {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--red), transparent);
+    border-radius: 2px;
+    margin: 14px auto 0;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1.5px solid rgba(229, 57, 53, 0.20);
+    border-radius: 50px;
+    padding: 10px 20px;
+    box-shadow: 0 2px 12px rgba(229,57,53,0.07);
+    min-width: 140px;
+  }
+
+  .stat-pill .pill-icon {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .stat-pill .pill-icon.pending  { background: #FFF3CD; color: #d97706; }
+  .stat-pill .pill-icon.accepted { background: #D1FAE5; color: #059669; }
+  .stat-pill .pill-icon.rejected { background: #FEE2E2; color: var(--red); }
+  .stat-pill .pill-icon.total    { background: #EFF6FF; color: #2563EB; }
+
+  .stat-pill .pill-info strong {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-pill .pill-info span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── CARDS GRID ── */
+  .amb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  /* ── SINGLE AMBULANCE CARD ── */
+  .amb-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 2px solid var(--red-border);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .amb-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(229, 57, 53, 0.18), 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  /* Top red accent bar */
+  .amb-card .card-top-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--red-dark), var(--red), #ff7675);
+  }
+
+  /* Card Header — driver photo + name + badge */
+  .amb-card .card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid rgba(229,57,53,0.10);
+    background: linear-gradient(135deg, #fff8f8 0%, #ffffff 100%);
+  }
+
+  .amb-card .driver-photo {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2.5px solid var(--red-border);
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(229,57,53,0.15);
+  }
+
+  .amb-card .head-info { flex: 1; min-width: 0; }
+
+  .amb-card .head-info .amb-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .amb-card .head-info .driver-name {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Status badge */
+  .status-badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .status-badge.pending  { background: #FFF3CD; color: #d97706; border: 1px solid #fcd34d; }
+  .status-badge.accepted { background: #D1FAE5; color: #059669; border: 1px solid #6EE7B7; }
+  .status-badge.rejected { background: #FEE2E2; color: var(--red); border: 1px solid #FCA5A5; }
+
+  /* Card Body — info rows */
+  .amb-card .card-body-inner {
+    padding: 16px 20px;
+    flex: 1;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.875rem;
+    color: var(--text-dark);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-row .info-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--red-glow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem;
+    color: var(--red);
+    flex-shrink: 0;
+  }
+
+  .info-row .info-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    line-height: 1;
+    margin-bottom: 1px;
+  }
+
+  .info-row .info-val {
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+
+  /* Card Footer — action buttons */
+  .amb-card .card-footer-inner {
+    padding: 14px 20px;
+    background: var(--off-white);
+    border-top: 1px solid rgba(229,57,53,0.10);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .action-link-btn {
+    flex: 1;
+    min-width: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: all 0.22s ease;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .btn-accept {
+    background: #059669;
+    color: #fff;
+    border-color: #059669;
+    box-shadow: 0 3px 12px rgba(5,150,105,0.25);
+  }
+
+  .btn-accept:hover {
+    background: #047857;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(5,150,105,0.35);
+  }
+
+  .btn-reject {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    box-shadow: 0 3px 12px var(--red-glow);
+  }
+
+  .btn-reject:hover {
+    background: var(--red-dark);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(229,57,53,0.35);
+  }
+
+  .btn-cert {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: rgba(0,0,0,0.15);
+  }
+
+  .btn-cert:hover {
+    background: #f3f4f6;
+    color: var(--text-dark);
+    border-color: rgba(0,0,0,0.25);
+  }
+
+  .btn-map {
+    background: #EFF6FF;
+    color: #2563EB;
+    border-color: #BFDBFE;
+  }
+
+  .btn-map:hover {
+    background: #DBEAFE;
+    color: #1D4ED8;
+    transform: translateY(-1px);
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 2px dashed var(--red-border);
+  }
+
+  .empty-state .empty-icon {
+    font-size: 3.5rem;
+    color: rgba(229,57,53,0.25);
+    margin-bottom: 16px;
+  }
+
+  .empty-state h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.4rem;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .empty-state p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .amb-card {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  /* Stagger cards */
+  .amb-card:nth-child(1)  { animation-delay: 0.05s; }
+  .amb-card:nth-child(2)  { animation-delay: 0.10s; }
+  .amb-card:nth-child(3)  { animation-delay: 0.15s; }
+  .amb-card:nth-child(4)  { animation-delay: 0.20s; }
+  .amb-card:nth-child(5)  { animation-delay: 0.25s; }
+  .amb-card:nth-child(6)  { animation-delay: 0.30s; }
+
+  @media (max-width: 768px) {
+    .amb-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="amb-page">
+  <div class="container">
+
+    <!-- PAGE HEADER -->
+    <div class="amb-header">
+      <div class="page-badge"><span></span> Admin Panel</div>
+      <h2>Verify <em>Ambulance</em></h2>
+      <p>Review, accept or reject ambulance registrations below</p>
+      <div class="header-rule"></div>
+    </div>
+
+    <!-- STATS PILLS -->
+{#    <div class="stats-row">#}
+{#      <div class="stat-pill">#}
+{#        <div class="pill-icon total"><i class="bi bi-truck"></i></div>#}
+{#        <div class="pill-info">#}
+{#          <strong>{{ data|length }}</strong>#}
+{#          <span>Total</span>#}
+{#        </div>#}
+{#      </div>#}
+{#      <div class="stat-pill">#}
+{#        <div class="pill-icon pending"><i class="bi bi-clock"></i></div>#}
+{#        <div class="pill-info">#}
+{#          <strong>{{ data|length }}</strong>#}
+{#          <span>Pending</span>#}
+{#        </div>#}
+{#      </div>#}
+{#      <div class="stat-pill">#}
+{#        <div class="pill-icon accepted"><i class="bi bi-check-circle"></i></div>#}
+{#        <div class="pill-info">#}
+{#          <strong>–</strong>#}
+{#          <span>Accepted</span>#}
+{#        </div>#}
+{#      </div>#}
+{#      <div class="stat-pill">#}
+{#        <div class="pill-icon rejected"><i class="bi bi-x-circle"></i></div>#}
+{#        <div class="pill-info">#}
+{#          <strong>–</strong>#}
+{#          <span>Rejected</span>#}
+{#        </div>#}
+{#      </div>#}
+{#    </div>#}
+
+    <!-- AMBULANCE CARDS GRID -->
+    <div class="amb-grid">
+
+      {% for i in data %}
+      <div class="amb-card">
+        <!-- Top accent bar -->
+        <div class="card-top-bar"></div>
+
+        <!-- Card Head: photo + name + status -->
+        <div class="card-head">
+          <img src="{{ i.driver_photo.url }}" alt="Driver" class="driver-photo">
+          <div class="head-info">
+            <p class="amb-name">{{ i.ambulance_name }}</p>
+            <p class="driver-name"><i class="bi bi-person-fill me-1"></i>{{ i.driver_name }}</p>
+          </div>
+          <span class="status-badge {{ i.status }}">{{ i.status|upper }}</span>
+        </div>
+
+        <!-- Card Body: info rows -->
+        <div class="card-body-inner">
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <span class="info-label">Phone</span>
+              <span class="info-val">{{ i.phone }}</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-truck-front-fill"></i></div>
+            <div>
+              <span class="info-label">Type</span>
+              <span class="info-val">{{ i.type }}</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <span class="info-label">Location</span>
+              <span class="info-val">{{ i.latitude }}, {{ i.longitude }}</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Card Footer: action buttons -->
+        <div class="card-footer-inner">
+
+          <!-- Certificate -->
+          <a href="{{ i.certificate.url }}" target="_blank" class="action-link-btn btn-cert">
+            <i class="bi bi-file-earmark-text"></i> Cert
+          </a>
+
+          <!-- Map -->
+          <a href="https://www.google.com/maps?q={{ i.latitude }},{{ i.longitude }}" target="_blank" class="action-link-btn btn-map">
+            <i class="bi bi-map"></i> Map
+          </a>
+
+          <!-- Status-based action buttons -->
+          {% if i.status == 'pending' %}
+            <a href="/myapp/accept_ambulance/{{ i.id }}" class="action-link-btn btn-accept">
+              <i class="bi bi-check-lg"></i> Accept
+            </a>
+            <a href="/myapp/rejet_ambulance/{{ i.id }}" class="action-link-btn btn-reject">
+              <i class="bi bi-x-lg"></i> Reject
+            </a>
+
+          {% elif i.status == 'accepted' %}
+            <a href="/myapp/rejet_ambulance/{{ i.id }}" class="action-link-btn btn-reject" style="flex:2;">
+              <i class="bi bi-slash-circle"></i> Block
+            </a>
+
+          {% elif i.status == 'rejected' %}
+            <a href="/myapp/accept_ambulance/{{ i.id }}" class="action-link-btn btn-accept" style="flex:2;">
+              <i class="bi bi-arrow-counterclockwise"></i> Re-Accept
+            </a>
+          {% endif %}
+
+        </div>
+      </div>
+      {% empty %}
+
+      <!-- Empty state -->
+      <div class="empty-state">
+        <div class="empty-icon"><i class="bi bi-truck"></i></div>
+        <h4>No Ambulance Registrations</h4>
+        <p>There are currently no ambulance records to verify.</p>
+      </div>
+
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

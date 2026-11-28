@@ -1,0 +1,93 @@
+{#{% extends 'admin/admin home.html' %}#}
+{#{% block body %}#}
+{##}
+{##}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>send replay</title>#}
+{#<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>#}
+{#<body>#}
+{#<form method="post" action="">#}
+{#    <table border="1">#}
+{#    <tr>#}
+{#    <th>complaint</th>#}
+{#    <th>date</th>#}
+{#    <th>user</th>#}
+{#    <th>replay</th>#}
+{#    </tr>#}
+{#    <tr>#}
+{#        <td></td>#}
+{#    <td></td>#}
+{#<td></td>#}
+{#<td><a href="send%20replay.html">replay</a>#}
+{#</td>#}
+{#</tr>#}
+{#    </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{##}
+{#{% endblock %}#}
+{% extends 'admin/admin home.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Complaint List – Send Reply</h4>
+        </div>
+
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>User</th>
+                                <th>Complaint</th>
+                                <th>reply</th>
+                                <th>Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for i in data %}
+
+                            <tr>
+                                <td>{{ i.LOGIN.username }}</td>
+                                <td>{{ i.complaint }}</td>
+ <td>
+
+     {% if i.reply == 'pending' %}
+                                    <a href="/myapp/send_reply_get/{{ i.id }}" class="btn btn-success btn-sm">
+                                        Send Reply
+                                    </a>
+
+     {% else %}{{ i.reply }}{% endif %}
+                                </td>
+                                <td>{{ i.date }}</td>
+
+                            </tr>
+                        {% endfor %}
+
+                            <tr>
+                                <td colspan="4" class="text-muted">No complaints found.</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

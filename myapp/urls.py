@@ -1,0 +1,77 @@
+
+from django.urls import path
+from . import views
+urlpatterns = [
+    path('login_get',views.login_get),
+    path('admin_home_get/',views.admin_home_get),
+    path('send_reply_get/<id>',views.send_reply_get),
+    path('send_reply_post/',views.send_reply_post),
+    path('verify_ambulance_get',views.verify_ambulance_get),
+    path('accept_ambulance/<id>',views.accept_ambulance),
+    path('rejet_ambulance/<id>',views.rejet_ambulance),
+    path('verify_hospital_get',views.verify_hospital_get),
+    path('views_complaints_get',views.view_complaints_get),
+    path('views_rating_get',views.view_rating_get),
+    path('views_user_get',views.view_user_get),
+    path('change_password_get',views.change_password_get),
+    path('hospitalregistration',views.hospitalregistration),
+    path('viewnotification',views.viewnotification),
+    path('update-report-status/',views.update_report_status),
+    path('sendcomplaint',views.sendcomplaint),
+    path('viewreply',views.viewreply),
+    path('viewusershospital',views.viewusershospital),
+    path('view_medical_report',views.view_medical_report),
+path('view_single_report/<int:id>', views.view_single_report, name='view_single_report'),
+path('delete_report/<int:id>', views.delete_report, name='delete_report'),
+path('add_report/<int:id>', views.add_report, name='add_report'), # You'll need an add view
+    path('add_new_report',views.add_new_report),
+    path('view_admitted_patient',views.view_admitted_patient),
+    path('upload_report',views.upload_report),
+    path('verify_traffic_get',views.verify_traffic_get),
+    path('accept_traffic/<id>',views.accept_traffic),
+    path('rejet_traffic/<id>',views.rejet_traffic),
+
+    path('hospitalregistration',views.hospitalregistration),
+    path('hospitalregistration_post',views.hospitalregistration_post),
+    path('sendcomplaint',views.sendcomplaint),
+    path('complaint_post',views.complaint_post),
+    path('hospital_home',views.hospital_home),
+    path('change_password_hospital',views.change_password_hospital),
+    path('accept_hospital/<id>',views.accept_hospital),
+    path('rejet_hospital/<id>',views.rejet_hospital),
+    path('traffic_view_realtime_accident_alert/',views.traffic_view_realtime_accident_alert),
+
+
+    path('flutter_login_get/',views.flutter_login_get),
+    path('AmbulanceRegistration/',views.AmbulanceRegistration),
+    path('userregistration/',views.userregistration),
+    path('traffic_police/',views.traffic_police),
+    path('User_view_near_accident/',views.User_view_near_accident),
+    path('User_view_near_ambulance/',views.User_view_near_ambulance),
+    path('User_send_feedback/',views.User_send_feedback),
+    path('User_view_feedback/',views.User_view_feedback),
+    path('User_send_complaint/',views.User_send_complaint),
+    path('User_view_reply/',views.User_view_reply),
+    path('User_view_medical_report/',views.User_view_medical_report),
+    path('traffic_view_realtime_accident_alert/',views.traffic_view_realtime_accident_alert),
+    path('traffic_send_feedback/',views.traffic_send_feedback),
+    path('ambulance_view_nearset_hospital/',views.ambulance_view_nearset_hospital),
+    path('ambulance_send_complaint/',views.ambulance_send_complaint),
+    path('ambulance_report_accident_into_near_hospital/',views.ambulance_report_accident_into_near_hospital),
+    path('ambulance_view_reply/',views.ambulance_view_reply),
+    path('AmbulanceUpdateLocation/',views.AmbulanceUpdateLocation),
+    path('UserProfile/',views.UserProfile),
+    path('AmbulanceProfile/',views.AmbulanceProfile),
+    path('TrafficProfile/',views.TrafficProfile),
+    path('UserAccidentAlert/',views.UserAccidentAlert),
+    path('traffic_notify_accident/',views.traffic_notify_accident),
+    path('TrafficViewAmbulance/',views.TrafficViewAmbulance),
+    path('ViewMyNotificationHistory/',views.ViewMyNotificationHistory),
+    path('ambulance_report_accident/',views.ambulance_report_accident),
+    path('ambulance_view_accident_notification/',views.ambulance_view_accident_notification),
+
+
+
+
+
+]

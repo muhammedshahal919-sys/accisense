@@ -1,0 +1,642 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Complaint Table</title>#}
+{#    <style>#}
+{#        table {#}
+{#            width: 70%;#}
+{#            border-collapse: collapse;#}
+{#            margin: 20px auto;#}
+{#            font-family: Arial, sans-serif;#}
+{#        }#}
+{#        th, td {#}
+{#            border: 1px solid #333;#}
+{#            padding: 10px;#}
+{#            text-align: center;#}
+{#        }#}
+{#        th {#}
+{#            background-color: #f2f2f2;#}
+{#        }#}
+{#        .view-btn {#}
+{#            padding: 6px 12px;#}
+{#            background: #4CAF50;#}
+{#            color: white;#}
+{#            border: none;#}
+{#            cursor: pointer;#}
+{#        }#}
+{#        .view-btn:hover {#}
+{#            background: #45a049;#}
+{#        }#}
+{#    </style>#}
+{#<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>#}
+{#<body>#}
+{##}
+{#    <table>#}
+{#        <tr>#}
+{#            <th>View Reply</th>#}
+{#            <th>Complaint</th>#}
+{#            <th>Date</th>#}
+{#            <th>Reply</th>#}
+{#        </tr>#}
+{##}
+{#        <tr>#}
+{#            <td><button class="view-btn">View</button></td>#}
+{#            <td></td>#}
+{#            <td></td>#}
+{#            <td></td>#}
+{#        </tr>#}
+{##}
+{#    </table>#}
+{##}
+{#</body>#}
+{#</html>#}
+{##}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>view reply</title>#}
+{##}
+{#    <style>#}
+{#        body {#}
+{#            font-family: Arial, sans-serif;#}
+{#            background: #f7f9fc;#}
+{#            margin: 0;#}
+{#            padding: 20px;#}
+{#        }#}
+{##}
+{#        h2 {#}
+{#            text-align: center;#}
+{#            color: #2c3e50;#}
+{#            font-size: 30px;#}
+{#            margin-bottom: 20px;#}
+{#        }#}
+{##}
+{#        .table-container {#}
+{#            width: 95%;#}
+{#            margin: auto;#}
+{#            background: #fff;#}
+{#            padding: 20px;#}
+{#            border-radius: 10px;#}
+{#            box-shadow: 0 4px 12px rgba(0,0,0,0.1);#}
+{#        }#}
+{##}
+{#        table {#}
+{#            width: 100%;#}
+{#            border-collapse: collapse;#}
+{#            margin-top: 10px;#}
+{#        }#}
+{##}
+{#        th {#}
+{#            background-color: #3498db;#}
+{#            color: white;#}
+{#            padding: 12px;#}
+{#            text-align: left;#}
+{#            font-size: 15px;#}
+{#        }#}
+{##}
+{#        td {#}
+{#            border-bottom: 1px solid #ddd;#}
+{#            padding: 10px;#}
+{#            color: #333;#}
+{#        }#}
+{##}
+{#        tr:hover {#}
+{#            background-color: #f1f9ff;#}
+{#        }#}
+{##}
+{#        img {#}
+{#            width: 60px;#}
+{#            height: 60px;#}
+{#            object-fit: cover;#}
+{#            border-radius: 6px;#}
+{#            border: 2px solid #ddd;#}
+{#        }#}
+{##}
+{#        .report-btn {#}
+{#            text-decoration: none;#}
+{#            color: #fff;#}
+{#            background: #e74c3c;#}
+{#            padding: 6px 12px;#}
+{#            border-radius: 6px;#}
+{#            font-size: 14px;#}
+{#        }#}
+{##}
+{#        .report-btn:hover {#}
+{#            background: #c0392b;#}
+{#        }#}
+{#    </style>#}
+{#<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>#}
+{##}
+{#<body>#}
+{##}
+{#<h2>Hospital – View Complaints</h2>#}
+{#    <a href="/myapp/sendcomplaint" class="add-btn">+ Add New Complaint</a>#}
+{##}
+{##}
+{#<div class="table-container">#}
+{#    <table>#}
+{#        <tr>#}
+{#            <th>complaint</th>#}
+{#            <th>reply</th>#}
+{#            <th>date</th>#}
+{#        </tr>#}
+{##}
+{#  {% for i in data %}#}
+{#        <tr>#}
+{#            <td>{{ i.complaint }}</td>#}
+{#            <td>{{ i.reply }}</td>#}
+{#            <td>{{ i.date }}</td>#}
+{#        </tr>#}
+{#{% endfor %}#}
+{#    </table>#}
+{#</div>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Complaints — AcciSence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --gold:         #c9a84c;
+      --gold-lt:      #e8c97a;
+      --gold-dim:     rgba(201,168,76,0.15);
+      --gold-border:  rgba(201,168,76,0.28);
+      --blue:         #2563EB;
+      --blue-glow:    rgba(37,99,235,0.18);
+      --red:          #c0392b;
+      --red-glow:     rgba(192,57,43,0.20);
+      --navy:         #07090f;
+      --glass:        rgba(7,9,18,0.64);
+      --row-hover:    rgba(201,168,76,0.055);
+      --cream:        #f5f0e8;
+      --text-primary: rgba(245,240,232,0.96);
+      --text-muted:   rgba(245,240,232,0.50);
+      --text-dim:     rgba(245,240,232,0.26);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND ── */
+    .bg-image {
+      position: fixed; inset: 0; z-index: 0;
+      background: url('/static/home/assets/img/gFzl00YmTKik_9J0dioH2Q.jpg')
+        center center / cover no-repeat;
+    }
+
+    .bg-image::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(155deg, rgba(7,9,18,0.93) 0%, rgba(7,9,18,0.72) 45%, rgba(7,9,18,0.88) 100%),
+        radial-gradient(ellipse 65% 60% at 10% 55%, rgba(192,57,43,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 88% 25%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+
+    .grain {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.030;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px;
+    }
+
+    .page-glow {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 220px; z-index: 1; pointer-events: none;
+      background: radial-gradient(ellipse 70% 100% at 50% 100%,
+        rgba(201,168,76,0.09) 0%, rgba(192,57,43,0.05) 45%, transparent 70%);
+    }
+
+    /* ── PAGE WRAP ── */
+    .page-wrap {
+      position: relative; z-index: 2;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* ── HERO HEADER ── */
+    .hero-band {
+      position: relative;
+      padding: 60px 64px 50px;
+      border-bottom: 1px solid var(--gold-border);
+      overflow: hidden;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero-band::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .hero-band::after {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 2px; height: 90px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem; letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--red); flex-shrink: 0;
+      animation: sonar 2s ease-out infinite;
+    }
+
+    @keyframes sonar {
+      0%   { box-shadow: 0 0 0 0 rgba(192,57,43,0.55); }
+      70%  { box-shadow: 0 0 0 12px rgba(192,57,43,0); }
+      100% { box-shadow: 0 0 0 0 rgba(192,57,43,0); }
+    }
+
+    .hero-row {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    }
+
+    .hero-band h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 3.8vw, 3.5rem);
+      font-weight: 300; line-height: 1.06;
+      color: var(--cream); letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+    .hero-band h1 em { font-style: italic; color: var(--gold-lt); }
+
+    .hero-meta {
+      display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    }
+    .meta-pill {
+      display: flex; align-items: center; gap: 7px;
+      font-family: 'DM Mono', monospace; font-size: 0.76rem;
+      color: var(--text-muted); letter-spacing: 0.06em;
+    }
+    .meta-divider { width: 1px; height: 13px; background: var(--gold-border); }
+
+    /* ── NEW COMPLAINT BUTTON ── */
+    .new-btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      text-decoration: none;
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      padding: 11px 22px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.70rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-lt);
+      background: var(--gold-dim);
+      transition: all 0.25s ease;
+      position: relative; overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .new-btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.18), transparent);
+      transform: translateX(-101%);
+      transition: transform 0.32s cubic-bezier(.22,1,.36,1);
+    }
+    .new-btn:hover::before { transform: translateX(0); }
+    .new-btn:hover {
+      border-color: var(--gold-lt); color: #fff;
+      box-shadow: 0 0 28px rgba(201,168,76,0.18);
+      transform: translateY(-2px);
+    }
+    .new-btn .btn-icon { font-size: 1rem; position: relative; }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      padding: 30px 64px 0;
+      animation: fadeUp 0.65s ease 0.1s both;
+    }
+
+    .stat-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(7,9,18,0.50);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px; padding: 10px 18px;
+    }
+
+    .stat-icon {
+      width: 30px; height: 30px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.80rem; flex-shrink: 0;
+    }
+    .stat-icon.total   { background: var(--gold-dim); color: var(--gold); }
+    .stat-icon.replied { background: rgba(37,99,235,0.15); color: #60a5fa; }
+    .stat-icon.pending { background: var(--red-glow); color: #e07b73; }
+
+    .stat-info strong {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.10rem; font-weight: 700;
+      color: var(--text-primary); display: block; line-height: 1;
+    }
+    .stat-info span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.60rem; color: var(--text-dim);
+      letter-spacing: 0.10em; text-transform: uppercase;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      padding: 40px 64px;
+      animation: fadeUp 0.7s ease 0.18s both;
+    }
+
+    /* ── TABLE SHELL ── */
+    .table-shell {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .table-shell::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0%, var(--gold) 22%, var(--gold-lt) 50%, var(--gold) 78%, transparent 100%);
+      animation: shimmer 3.5s ease-in-out infinite;
+    }
+
+    @keyframes shimmer { 0%,100% { opacity: 0.65; } 50% { opacity: 1; } }
+
+    /* ── TABLE ── */
+    .complaint-table { width: 100%; border-collapse: collapse; }
+
+    .complaint-table thead tr {
+      background: rgba(201,168,76,0.07);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .complaint-table thead th {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); padding: 18px 24px; text-align: left; white-space: nowrap;
+    }
+
+    .complaint-table thead th:first-child { padding-left: 32px; }
+    .complaint-table thead th:last-child  { padding-right: 32px; }
+
+    .complaint-table tbody tr {
+      border-bottom: 1px solid rgba(201,168,76,0.07);
+      transition: background 0.22s ease;
+      animation: rowReveal 0.5s ease both;
+    }
+
+    /* stagger */
+    .complaint-table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+    .complaint-table tbody tr:nth-child(2) { animation-delay: 0.10s; }
+    .complaint-table tbody tr:nth-child(3) { animation-delay: 0.15s; }
+    .complaint-table tbody tr:nth-child(4) { animation-delay: 0.20s; }
+    .complaint-table tbody tr:nth-child(5) { animation-delay: 0.25s; }
+    .complaint-table tbody tr:nth-child(6) { animation-delay: 0.30s; }
+
+    .complaint-table tbody tr:last-child { border-bottom: none; }
+    .complaint-table tbody tr:hover { background: var(--row-hover); }
+
+    .complaint-table tbody td {
+      padding: 20px 24px; vertical-align: top;
+      font-size: 0.875rem; color: var(--text-primary);
+    }
+    .complaint-table tbody td:first-child { padding-left: 32px; }
+    .complaint-table tbody td:last-child  { padding-right: 32px; }
+
+    /* Complaint text */
+    .complaint-text {
+      font-size: 0.90rem; line-height: 1.65;
+      color: var(--text-primary); max-width: 480px;
+    }
+
+    /* Reply — styled differently */
+    .reply-cell {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+
+    .reply-icon {
+      width: 24px; height: 24px; border-radius: 5px;
+      background: var(--blue-glow);
+      border: 1px solid rgba(37,99,235,0.30);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.70rem; color: #60a5fa; flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .reply-text {
+      font-size: 0.875rem; line-height: 1.65;
+      color: var(--text-muted); font-style: italic;
+      max-width: 380px;
+    }
+
+    /* No reply badge */
+    .no-reply-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--red-glow);
+      border: 1px solid rgba(192,57,43,0.28);
+      border-radius: 50px; padding: 3px 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.60rem; letter-spacing: 0.10em;
+      text-transform: uppercase; color: #e07b73;
+    }
+
+    /* Date cell */
+    .date-cell {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.76rem; color: var(--text-dim);
+      letter-spacing: 0.06em; white-space: nowrap;
+    }
+
+    /* Empty state */
+    .empty-state { text-align: center; padding: 80px 20px; }
+    .empty-icon  { font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: var(--gold-dim); display: block; margin-bottom: 14px; }
+    .empty-title { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 300; color: var(--text-muted); margin-bottom: 6px; }
+    .empty-sub   { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.12em; }
+
+    /* Table footer */
+    .table-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 32px;
+      border-top: 1px solid rgba(201,168,76,0.09);
+      background: rgba(0,0,0,0.22);
+    }
+    .table-footer span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; color: var(--text-dim); letter-spacing: 0.10em;
+    }
+    .footer-dots { display: flex; gap: 5px; }
+    .footer-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-border); display: block; }
+    .footer-dots i:first-child { background: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
+    @keyframes rowReveal { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+
+    @media (max-width: 900px) {
+      .hero-band, .main-content, .stats-row { padding-left: 20px; padding-right: 20px; }
+      .complaint-table thead th, .complaint-table tbody td { padding: 13px 14px; }
+      .complaint-table thead th:first-child, .complaint-table tbody td:first-child { padding-left: 16px; }
+    }
+  </style>
+<style>.portfolio-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#06101c,#113640,#091527)}</style></head>
+<body>
+
+  <div class="bg-image"></div>
+  <div class="grain"></div>
+  <div class="page-glow"></div>
+
+  <div class="page-wrap">
+
+    <!-- ── HERO HEADER ── -->
+    <div class="hero-band">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        AcciSence Support Centre
+      </div>
+
+      <div class="hero-row">
+        <div>
+          <h1>Complaint <em>Inbox</em></h1>
+          <div class="hero-meta">
+{#            <div class="meta-pill">&#x26A0;&#xFE0F;&nbsp; Submitted Reports</div>#}
+            <div class="meta-divider"></div>
+{#            <div class="meta-pill">&#x1F4AC;&nbsp; Admin Replies Included</div>#}
+          </div>
+        </div>
+
+        <!-- New Complaint Button -->
+        <a href="/myapp/sendcomplaint" class="new-btn">
+          <span class="btn-icon">&#x2B;</span>
+          New Complaint
+        </a>
+      </div>
+    </div>
+
+    <!-- ── STATS ── -->
+{#    <div class="stats-row">#}
+{#      <div class="stat-pill">#}
+{#        <div class="stat-icon total">&#x1F4CB;</div>#}
+{#        <div class="stat-info">#}
+{#          <strong>{{ data|length }}</strong>#}
+{#          <span>Total</span>#}
+{#        </div>#}
+{#      </div>#}
+{#      <div class="stat-pill">#}
+{#        <div class="stat-icon replied">&#x1F4AC;</div>#}
+{#        <div class="stat-info">#}
+{#          <strong id="repliedCount">—</strong>#}
+{#          <span>Replied</span>#}
+{#        </div>#}
+{#      </div>#}
+{#      <div class="stat-pill">#}
+{#        <div class="stat-icon pending">&#x23F3;</div>#}
+{#        <div class="stat-info">#}
+{#          <strong id="pendingCount">—</strong>#}
+{#          <span>Pending</span>#}
+{#        </div>#}
+{#      </div>#}
+{#    </div>#}
+
+    <!-- ── TABLE ── -->
+    <div class="main-content">
+      <div class="table-shell">
+
+        <table class="complaint-table" id="complaintTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Complaint</th>
+              <th>Reply</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td>
+                <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--gold);">
+                  {{ forloop.counter|stringformat:"02d" }}
+                </span>
+              </td>
+              <td><div class="complaint-text">{{ i.complaint }}</div></td>
+              <td>
+                {% if i.reply %}
+                  <div class="reply-cell">
+                    <div class="reply-icon">&#x21A9;</div>
+                    <div class="reply-text">{{ i.reply }}</div>
+                  </div>
+                {% else %}
+                  <span class="no-reply-badge">&#x23F3; Awaiting Reply</span>
+                {% endif %}
+              </td>
+              <td><span class="date-cell">{{ i.date }}</span></td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4">
+                <div class="empty-state">
+                  <span class="empty-icon">&#x1F4EC;</span>
+                  <p class="empty-title">No Complaints Submitted</p>
+                  <p class="empty-sub">Your complaint history will appear here</p>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="table-footer">
+          <span>ACCISENCE &mdash; COMPLAINT MANAGEMENT</span>
+          <div class="footer-dots"><i></i><i></i><i></i></div>
+          <span>CONFIDENTIAL</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Count replied vs pending from rendered rows
+    (function() {
+      var rows    = document.querySelectorAll('.complaint-table tbody tr');
+      var replied = 0, pending = 0;
+      rows.forEach(function(row) {
+        if (row.querySelector('.reply-cell'))      replied++;
+        else if (row.querySelector('.no-reply-badge')) pending++;
+      });
+      var r = document.getElementById('repliedCount');
+      var p = document.getElementById('pendingCount');
+      if (r) r.textContent = replied;
+      if (p) p.textContent = pending;
+    })();
+  </script>
+
+</body>
+</html>
